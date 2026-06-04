@@ -1,0 +1,50 @@
+spring:
+  application:
+    name: avaya-doc-builder-services
+  datasource:
+    # Externalised — legacy applicationContext.xml hard-coded these (plan Step 1.2 / §3.4).
+    url: ${ORACLE_URL:jdbc:oracle:thin:@//tlsauvmdb03.nonprod.avaya.com:1526/sautst}
+    username: ${ORACLE_USER:ps_projectmgt_iso}
+    password: ${ORACLE_PASSWORD:S1a2u3c4o5n6}
+    driver-class-name: oracle.jdbc.OracleDriver
+    hikari:
+      maximum-pool-size: ${DB_POOL_SIZE:10}
+      pool-name: docbuilder-pool
+  jpa:
+    open-in-view: false
+    hibernate:
+      # Never let JPA touch the PeopleSoft-derived schema. Read/write existing tables only.
+      ddl-auto: none
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.OracleDialect
+        jdbc:
+          lob:
+            non_contextual_creation: true
+
+server:
+  port: ${SERVER_PORT:8080}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus,metrics
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+docbuilder:
+  temp-dir: ${DOC_TEMP_DIR:}
+  image-dir: ${DOC_IMAGE_DIR:classpath:images}
+  file-manager-base-url: ${FILE_MANAGER_URL:http://localhost:8090/filemanager}
+  default-country-id: "1003394"
+  default-currency: USD
+  default-language: en
+  supported-languages: [en, de, es, fr, it, pt]
+  ipt-version-baseline: "2012-06-03 00:00:01"
+
+logging:
+  level:
+    com.avaya.eproject.iso.sow: INFO

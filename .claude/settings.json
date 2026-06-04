@@ -1,0 +1,27 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//d/22ClaudeResearchWS/eproject-iso/claude/app_scan/**)",
+      "Bash(java -version)",
+      "Bash(mvn -v)",
+      "Read(//d/22ClaudeResearchWS/eproject-iso/configurator/web/configurator/engine/rs/**)",
+      "Read(//d/22ClaudeResearchWS/eproject-iso/claude/**)",
+      "Read(//c/Users/Yogesh.Patidar/.m2/**)",
+      "Bash(curl -s -m 8 -o /dev/null -w \"%{http_code}\" https://repo.maven.apache.org/maven2/)",
+      "Read(//c/Program Files/**)",
+      "Bash(ls \"/c/apache-maven\"*)",
+      "Read(//c/ProgramData/chocolatey/**)",
+      "Bash(find /c -maxdepth 4 -name \"mvn.cmd\")",
+      "Bash(MSYS_NO_PATHCONV=1 MSYS2_ARG_CONV_EXCL='*' claude mcp add --transport stdio oracle -- cmd /c 'C:\\\\tools\\\\sqlcl\\\\bin\\\\sql' -mcp)",
+      "Bash(claude mcp *)",
+      "Bash(java -jar target/avaya-doc-builder-services-1.0.0-SNAPSHOT.jar)",
+      "PowerShell(& cmd /c \"C:\\\\tools\\\\sqlcl\\\\bin\\\\sql -nolog @d:\\\\22ClaudeResearchWS\\\\avaya-doc-builder-services\\\\_chk.sql\" 2>&1)",
+      "Bash(netstat -ano)",
+      "Bash(cd /d/22ClaudeResearchWS/eproject-iso *)",
+      "Read(//d/22ClaudeResearchWS/eproject-iso/**)",
+      "PowerShell(& cmd /c \"C:\\\\tools\\\\sqlcl\\\\bin\\\\sql -nolog @d:\\\\22ClaudeResearchWS\\\\avaya-doc-builder-services\\\\_c.sql\" 2>&1)",
+      "Bash(awk '/function __TRACKED_VAR__\\\\\\(/{f=1} f{print} f&&/^}/{exit}' documentbuildercommon.rs)",
+      "Bash(awk '/function getLocationDetailsTable\\\\\\(/{f=1} f{print} f&&/^}/{exit}' documentbuildercommon.rs)"
+    ]
+  }
+}
